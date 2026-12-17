@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}EduForge AI — Teaching Studio{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-block">
+        <div class="brand-gradient"></div>
+        <span class="brand-name">EduForge AI</span>
+      </div>
+      <button class="new-chat-btn" id="newChatBtn">+ New Session</button>
+    </div>
+
+    <div class="settings-panel">
+      <h3 class="settings-title">Session Settings</h3>
+
+      <div class="setting-group">
+        <label for="gradeLevel">Grade / Level</label>
+        <select id="gradeLevel">
+          <optgroup label="Primary">
+            <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+            <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+            <option>Grade 7</option>
+          </optgroup>
+          <optgroup label="Junior Secondary">
+            <option>Form 1</option><option>Form 2</option><option>Form 3</option>
+          </optgroup>
+          <optgroup label="Senior Secondary">
+            <option selected>Form 4</option><option>Form 5</option><option>Form 6</option>
+          </optgroup>
+          <optgroup label="Tertiary">
+            <option>HND Year 1</option><option>HND Year 2</option>
+            <option>University Year 1</option><option>University Year 2</option>
+            <option>University Year 3</option><option>University Year 4</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="subjectInput">Subject</label>
+        <input type="text" id="subjectInput" placeholder="e.g. Biology, Physics, CS…">
+      </div>
+
+      <div class="setting-group">
+        <label for="languageSel">Language</label>
+        <select id="languageSel">
+          <option selected>English</option>
+          <option>Shona</option>
+          <option>Ndebele</option>
+          <option>French</option>
+          <option>Swahili</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="curriculumSel">Curriculum</label>
+        <select id="curriculumSel">
+          <option selected>ZIMSEC</option>
+          <option>Cambridge</option>
+          <option>HEXCO</option>
+          <option>University</option>
+        </select>
+      </div>
+
+      <button class="save-settings-btn" id="saveSettingsBtn">Save Settings</button>
+      <div class="settings-saved" id="settingsSaved">✓ Saved</div>
+    </div>
+
+    <div class="quick-prompts">
+      <h3 class="settings-title">Quick Start</h3>
+      <button class="quick-btn" data-prompt="Create a detailed lesson plan for my current subject and grade level.">
+        📋 Lesson Plan
+      </button>
+      <button class="quick-btn" data-prompt="Draw an educational diagram relevant to my current subject.">
+        🎨 Diagram
+      </button>
+      <button class="quick-btn" data-prompt="Create a quiz with 10 questions and a marking scheme for my current subject.">
+        📝 Quiz / Assessment
+      </button>
+      <button class="quick-btn" data-prompt="Draw a Gane & Sarson Context Diagram for a system relevant to my subject.">
+        📊 DFD / SDLC
+      </button>
+      <button class="quick-btn" data-prompt="Generate comprehensive study notes for my current subject and topic.">
+        📖 Study Notes
+      </button>
+      <button class="quick-btn" data-prompt="Create a worksheet with exercises for my current subject.">
+        📄 Worksheet
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main chat area ── -->
+  <main class="chat-main" id="chatMain">
+
+    <header class="chat-header">
+      <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">☰</button>
+      <div class="header-title">
+        <span class="header-brand">EduForge AI</span>
+        <span class="header-sub">AI Teaching Studio</span>
+      </div>
+      <div class="header-status" id="headerStatus"></div>
+    </header>
+
+    <div class="messages-container" id="messagesContainer">
+      <!-- Welcome screen -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-gradient-bar"></div>
+        <h1 class="welcome-title">Welcome to EduForge AI</h1>
+        <p class="welcome-sub">Your AI-powered teaching studio. Generate lesson plans, educational diagrams, quizzes, SDLC artifacts, and export-ready documents instantly.</p>
+        <div class="welcome-capabilities">
+          <div class="cap-card">
+            <div class="cap-icon">📋</div>
+            <div class="cap-name">Lesson Plans</div>
+            <div class="cap-desc">ZIMSEC, Cambridge & university-aligned</div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon">🎨</div>
+            <div class="cap-name">SVG Diagrams</div>
+            <div class="cap-desc">Biology, Physics, CS, Math & more</div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon">📊</div>
+            <div class="cap-name">DFD / SDLC</div>
+            <div class="cap-desc">Gane & Sarson, ERDs, UML</div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon">📝</div>
+            <div class="cap-name">Assessments</div>
+            <div class="cap-desc">Bloom's Taxonomy-aligned quizzes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages injected here -->
+      <div class="messages-list" id="messagesList"></div>
+    </div>
+
+    <!-- Input area -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          class="user-input"
+          placeholder="Ask EduForge to create lesson plans, draw diagrams, build quizzes, draw DFDs…"
+          rows="1"
+          maxlength="10000"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" title="Send (Enter)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <div class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</div>
+    </div>
+
+  </main>
+</div>
+
+<!-- SVG Fullscreen Modal -->
+<div class="svg-modal" id="svgModal" style="display:none">
+  <div class="svg-modal-backdrop" id="svgModalBackdrop"></div>
+  <div class="svg-modal-content">
+    <div class="svg-modal-toolbar">
+      <span class="svg-modal-title" id="svgModalTitle">Diagram</span>
+      <div class="svg-modal-actions">
+        <button class="modal-btn" id="modalZoomIn" title="Zoom in">+</button>
+        <button class="modal-btn" id="modalZoomOut" title="Zoom out">−</button>
+        <button class="modal-btn" id="modalReset" title="Reset zoom">⊡</button>
+        <button class="modal-btn" id="modalDark" title="Toggle background">◑</button>
+        <button class="modal-btn modal-close" id="modalClose" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="svg-modal-viewport" id="svgModalViewport"></div>
+  </div>
+</div>
+
+{% endblock %}

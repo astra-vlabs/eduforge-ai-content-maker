@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.log
+.venv/
+venv/
+*.db
+CLAUDE.md
+AGENTS.md
+.claude/
